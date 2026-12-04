@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - TuneDetect</title>
+  <style>
+    :root {
+      --bg: #F5F6FB;
+      --bg-gradient: linear-gradient(180deg, #FDF2F8 0%, #F3F0FF 52%, #ECFEFF 100%);
+      --card: #FFFFFF;
+      --border: #DEE3F0;
+      --text: #111322;
+      --muted: #525973;
+      --accent: #C2175D;
+      --accent-soft: #FCE7F3;
+      --accent-border: #FBCFE8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(17, 19, 34, 0.06);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .logo-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.22);
+      flex-shrink: 0;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .nav-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .chip:hover {
+      background: #FBCFE8;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0F172A;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      body { padding: 14px 10px; }
+      .container { padding: 20px 16px; border-radius: 16px; }
+      .logo-img { width: 54px; height: 54px; border-radius: 14px; }
+      .title-group h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.08rem; }
+      p, li { font-size: 0.94rem; }
+    }
+  </style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <div class="header-top">
+      <img src="logo.png" class="logo-img" alt="TuneDetect Logo" />
+      <div class="title-group">
+        <h1>TuneDetect</h1>
+        <p class="subtitle">Instant Music Recognition &amp; AI Song Forensics · Song ID · Lyrics Search · AI Detector</p>
+      </div>
+    </div>
+    <nav class="nav-pills" aria-label="Legal and Info Navigation">
+      <a class="nav-pill active" href="about.html">About Us</a>
+      <a class="nav-pill" href="privacy.html">Privacy Policy</a>
+      <a class="nav-pill" href="terms.html">Terms of Service</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>What is TuneDetect?</h2>
+    <p>
+      <strong>TuneDetect</strong> (Android package ID <code>hrk.studio.tunedetect</code>) is a next-generation music discovery and audio authenticity application built to identify songs in seconds and verify whether a track or singing voice was created by AI.
+    </p>
+    <p>
+      Featuring a completely redesigned Material 3 Jetpack Compose interface with Light and Dark themes and full localization across 11 languages (English, Vietnamese, Arabic, German, Spanish, French, Hindi, Indonesian, Portuguese, Russian, and Chinese), TuneDetect delivers fast, intuitive music detection from any source.
+    </p>
+  </section>
+
+  <section>
+    <h2>Core Features</h2>
+    <ul>
+      <li><strong>Instant Song Recognition (Mic, Hum/Sing, Files &amp; Links):</strong> Identify playing music using fast client-side acoustic fingerprinting with Shazam catalog matching, hum or sing melodies with Groq Whisper speech-to-lyrics fallback, import local audio/video files (<code>MP3</code>, <code>WAV</code>, <code>M4A</code>, <code>MP4</code>), or share links directly from TikTok, YouTube, and other apps via Android Share Sheet (<code>ACTION_SEND</code>).</li>
+      <li><strong>AI Song &amp; Voice Deepfake Detector (Beta):</strong> Analyze live 10-second microphone samples, local audio/video files, or supported media links (TikTok, YouTube, Suno, Udio, Facebook, SoundCloud) through a 2-branch vocal-first forensic pipeline combining full-mix SONICS SpecTTTra modeling, Demucs vocal stem separation &amp; singing voice deepfake detection, and on-device DSP spectral fakeprint fallback—complete with a full-track vocal timeline, confidence scoring, acoustic forensic signals breakdown, and shareable report cards.</li>
+      <li><strong>Multi-Source Lyrics Search &amp; Streaming Integration:</strong> Search songs from remembered lyrics across LRCLIB, Genius, NetEase, and iTunes catalogs, read cleaned song lyrics, and open identified tracks directly on YouTube or Spotify.</li>
+      <li><strong>Personal History, Music Analytics &amp; Share Cards:</strong> Keep a searchable on-device Room SQLite history with quick filters (<em>All</em>, <em>Songs</em>, <em>AI Checks</em>), explore your Music Analytics dashboard (Top Artists, Top Genres, Weekly Activity, and Identification Streak), and generate stylized image share cards.</li>
+      <li><strong>System Shortcuts &amp; Personalization:</strong> Launch instant song detection straight from the Jetpack Glance Home Screen Widget or Android Quick Settings Tile, switch seamlessly between Light and Dark themes and 11 languages, or unlock unlimited detections and an ad-free experience with TuneDetect Pro.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Technology &amp; Craft</h2>
+    <ul>
+      <li><strong>Kotlin, Jetpack Compose &amp; Material 3:</strong> Modern Android Clean Architecture + MVVM powered by Navigation 3, Koin dependency injection, and Jetpack Glance AppWidgets.</li>
+      <li><strong>On-Device Acoustic Signature &amp; Spectral DSP:</strong> Client-side Shazam signature generation, hardware audio extraction, and local spectral fakeprint/cutoff heuristics.</li>
+      <li><strong>Serverless GPU Forensic Backend:</strong> FastAPI microservice running dual-rate audio decoding, SONICS SpecTTTra full-mix analysis, and Demucs vocal stem isolation with encrypted result caching.</li>
+      <li><strong>Room SQLite Offline History:</strong> Fast, private on-device storage for your identified songs, AI detection reports, and personal listening analytics.</li>
+      <li><strong>Firebase &amp; Google Play Billing:</strong> Anonymous Firebase authentication, Firestore quota synchronization, Crashlytics stability monitoring, and secure Google Play subscriptions.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Developer &amp; Contact</h2>
+    <p>Developed and maintained by <strong>LongHRK (HRK Studio)</strong>.</p>
+    <div class="chip-row">
+      <a class="chip" href="mailto:longhrk.dev@gmail.com">Email: longhrk.dev@gmail.com</a>
+      <a class="chip" href="https://play.google.com/store/apps/details?id=hrk.studio.tunedetect">TuneDetect on Google Play</a>
+      <a class="chip" href="https://play.google.com/store/apps/dev?id=8558908657643993911">HRK Studio Developer Page</a>
+      <a class="chip" href="https://www.youtube.com/@longhrk">YouTube @longhrk</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 TuneDetect (HRK Studio) — Developed by LongHRK ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms of Service</a>
+  </footer>
+</main>
+</body>
+</html>
