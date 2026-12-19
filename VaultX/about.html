@@ -1,90 +1,917 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>About - Vault-X</title>
-    <style>
-        :root {
-          --bg:#f7fff5;
-          --accent:#bdebb0;
-          --accent-2:#9fd99a;
-          --text:#09311c;
-          --muted:#455a48;
-          font-family: Inter, Arial, sans-serif;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Learn about Vault-X: Private Photo Vault (com.hrk.vault_x) — an offline-first AES-256-GCM encrypted vault for photos, videos, documents, passwords, 2FA codes, and private browsing." />
+  <meta name="theme-color" content="#F4F7FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#070C10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <title>About Us — Vault-X</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('vaultx_docs_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
         }
-        body { background:var(--bg); margin:0; padding:20px; display:flex; justify-content:center; color:var(--text); }
-        .box { background:white; width:100%; max-width:880px; padding:20px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
-        header { display:flex; align-items:center; gap:14px; flex-wrap: wrap; }
-        .logo-img { width:72px; height:72px; border-radius:12px; object-fit:contain; }
-        h2 { color:var(--accent-2); margin-top:18px; }
-        .chip {
-          background:var(--accent);
-          padding:8px 12px;
-          border-radius:999px;
-          font-weight:600;
-          color:#073018;
-          text-decoration:none;
-          display:inline-block;
-          margin:6px 6px 0 0;
-        }
-        footer { color:var(--muted); text-align:center; margin-top:20px; }
-    </style>
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-7: 28px;
+      --space-8: 32px;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+
+      --bg: #F4F7FA;
+      --bg-wash: radial-gradient(900px 420px at 85% -10%, rgba(8, 111, 84, 0.08), transparent 60%), linear-gradient(180deg, #F7FAFC 0%, #EEF4F8 100%);
+      --surface: #E8EFF5;
+      --card: #FFFFFF;
+      --text: #0B1722;
+      --muted: #475A6B;
+      --accent: #086F54;
+      --accent-hover: #0C524D;
+      --accent-soft: #E6F7F1;
+      --accent-border: #A7E3CE;
+      --border: #CFDCE7;
+      --code-bg: #EDF2F7;
+      --code-text: #0B1722;
+      --callout-bg: #F0FAF6;
+      --callout-border: #086F54;
+      --shadow-card: 0 12px 32px rgba(11, 23, 34, 0.06);
+      --shadow-logo: 0 8px 20px rgba(8, 111, 84, 0.18);
+      --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --transition-fast: 180ms ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #070C10;
+        --bg-wash: radial-gradient(900px 420px at 85% -10%, rgba(44, 224, 174, 0.10), transparent 60%), linear-gradient(180deg, #070C10 0%, #0A1117 100%);
+        --surface: #0E161D;
+        --card: #141F29;
+        --text: #F0F5F9;
+        --muted: #9CB0C1;
+        --accent: #2CE0AE;
+        --accent-hover: #18B48B;
+        --accent-soft: rgba(44, 224, 174, 0.12);
+        --accent-border: rgba(44, 224, 174, 0.34);
+        --border: #253746;
+        --code-bg: #0E161D;
+        --code-text: #A7F3D0;
+        --callout-bg: rgba(44, 224, 174, 0.08);
+        --callout-border: #2CE0AE;
+        --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.38);
+        --shadow-logo: 0 8px 24px rgba(44, 224, 174, 0.16);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #070C10;
+      --bg-wash: radial-gradient(900px 420px at 85% -10%, rgba(44, 224, 174, 0.10), transparent 60%), linear-gradient(180deg, #070C10 0%, #0A1117 100%);
+      --surface: #0E161D;
+      --card: #141F29;
+      --text: #F0F5F9;
+      --muted: #9CB0C1;
+      --accent: #2CE0AE;
+      --accent-hover: #18B48B;
+      --accent-soft: rgba(44, 224, 174, 0.12);
+      --accent-border: rgba(44, 224, 174, 0.34);
+      --border: #253746;
+      --code-bg: #0E161D;
+      --code-text: #A7F3D0;
+      --callout-bg: rgba(44, 224, 174, 0.08);
+      --callout-border: #2CE0AE;
+      --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.38);
+      --shadow-logo: 0 8px 24px rgba(44, 224, 174, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: max(var(--space-7), env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right)) max(var(--space-8), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
+      background-color: var(--bg);
+      background-image: var(--bg-wash);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-3);
+      z-index: 100;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    :root[data-theme="dark"] .skip-link {
+      color: #04221B;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .skip-link {
+        color: #04221B;
+      }
+    }
+
+    .skip-link:focus {
+      left: var(--space-4);
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .logo-img {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-logo);
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin: var(--space-1) 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .icon-sun { display: block; }
+      :root:not([data-theme="light"]) .icon-moon { display: none; }
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-5);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-pill:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .nav-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .nav-pill:focus-visible,
+    .chip:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .pillar-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    section {
+      padding: var(--space-6) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: var(--space-2);
+    }
+
+    h2 {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 var(--space-3);
+      color: var(--text);
+      max-width: 72ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      max-width: 74ch;
+    }
+
+    li {
+      margin-bottom: var(--space-2);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      margin-bottom: var(--space-1);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+    }
+
+    .tier-card.pro {
+      background: var(--callout-bg);
+      border-color: var(--accent-border);
+    }
+
+    .tier-card ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-label {
+      display: inline-block;
+      margin-bottom: var(--space-2);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .tier-card.pro .tier-label {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+      overflow-wrap: anywhere;
+    }
+
+    .chip:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    :root[data-theme="dark"] .chip:hover {
+      color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .chip:hover {
+        color: var(--accent);
+      }
+    }
+
+    footer {
+      margin-top: var(--space-6);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 2px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right)) max(var(--space-5), env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
+      }
+
+      .container {
+        padding: var(--space-5) var(--space-4);
+        border-radius: var(--radius-lg);
+      }
+
+      .logo-img {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 1.48rem;
+      }
+
+      h2 {
+        font-size: 1.12rem;
+      }
+
+      p, li {
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0;
+      }
+
+      .container {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .theme-toggle,
+      .nav-pills,
+      .skip-link {
+        display: none !important;
+      }
+
+      .pillar-card,
+      .feature-card,
+      .tier-card {
+        background: #FFFFFF !important;
+        border-color: #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="box">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main class="container" id="main-content">
     <header>
-        <img src="logo.webp" class="logo-img" alt="Logo">
-        <div>
-            <h1>Vault-X</h1>
-            <div class="tagline">Secure. Private. Encrypted.</div>
+      <div class="header-top">
+        <div class="brand-group">
+          <img src="logo.png" class="logo-img" alt="Vault-X Logo" width="68" height="68" />
+          <div class="title-group">
+            <div class="title-row">
+              <h1>Vault-X</h1>
+              <span class="version-badge">v2.0.0</span>
+            </div>
+            <p class="subtitle">Private Photo Vault &amp; Offline-First Encrypted Space · Version 2.0</p>
+          </div>
         </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light or dark theme">
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+      <nav class="nav-pills" aria-label="Legal and Info Navigation">
+        <a class="nav-pill active" href="about.html" aria-current="page">About Us</a>
+        <a class="nav-pill" href="privacy.html">Privacy Policy</a>
+        <a class="nav-pill" href="terms.html">Terms of Service</a>
+      </nav>
     </header>
 
+    <div class="pillars" aria-label="Key Security Pillars">
+      <div class="pillar-card">
+        <div class="pillar-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>AES-256-GCM (VX03)</span>
+        </div>
+        <p>Chunked local encryption with header AAD, per-file 256-bit keys, and hardware-backed Android Keystore wrapping.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Zero-Knowledge Offline</span>
+        </div>
+        <p>No user accounts or developer cloud servers. Your encryption keys and private data remain strictly on your device.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>11 Languages &amp; Material 3</span>
+        </div>
+        <p>Redesigned Light and Dark themes with 4 accent presets (Emerald, Sapphire, Amethyst, Amber) and full RTL-safe localization.</p>
+      </div>
+    </div>
+
     <section>
-        <h2>What is Vault-X?</h2>
-        <p>
-            Vault-X is a secure encrypted storage app designed to help users protect private files
-            with absolute confidentiality. All data stays on your device and is encrypted
-            end-to-end.
-        </p>
-
-        <h2>Core Features</h2>
-        <ul>
-            <li>AES-256-GCM encryption for every file</li>
-            <li>Internal private storage — invisible to file managers</li>
-            <li>Master Password + biometric unlock</li>
-            <li>Import images, videos, PDFs, and any file type</li>
-            <li>Search, sort, rename, and manage encrypted files</li>
-            <li>Optional encrypted cloud backup</li>
-            <li>Secure restore when reinstalling the app</li>
-            <li>Secure delete with data overwrite (when supported)</li>
-        </ul>
-
-        <h2>Privacy Philosophy</h2>
-        <p>
-            Vault-X is built with a strict no-data-access model.
-            The developer cannot view, access, or recover your files.
-            Your data belongs entirely to you.
-        </p>
-
-        <h2>Developer & Contact</h2>
-        <p>Developed by <strong>LongHRK</strong>.</p>
-
-        <a class="chip" href="mailto:longhrk.dev@gmail.com">Email</a>
-        <a class="chip" href="https://www.youtube.com/@longhrk">YouTube</a>
-        <a class="chip" href="https://play.google.com/store/apps/dev?id=8558908657643993911">Google
-            Play</a>
-
-        <h2>Roadmap</h2>
-        <ul>
-            <li>More cloud integrations</li>
-            <li>Automatic encrypted album backups</li>
-            <li>Cross-device encrypted sync</li>
-        </ul>
+      <h2>What is Vault-X?</h2>
+      <p>
+        <strong>Vault-X: Private Photo Vault</strong> (Android package ID <code>com.hrk.vault_x</code>), developed by <strong>LongHRK (HRK Studio)</strong>, is an offline-first encrypted vault engineered to keep your sensitive photos, videos, documents, passwords, 2FA codes, voice memos, private contacts, and calendar events out of your phone gallery and locked inside isolated private Android storage.
+      </p>
+      <p>
+        Rebuilt with Jetpack Compose Material 3, Vault-X v2.0 pairs Light and Dark themes and 4 customizable accent presets (Emerald, Sapphire, Amethyst, and Amber) with complete localization across 11 languages: English, Arabic, German, Spanish, French, Hindi, Indonesian, Portuguese, Russian, Vietnamese, and Chinese.
+      </p>
     </section>
 
-    <footer>© Vault-X — Secure File Vault</footer>
-</main>
+    <section>
+      <h2>Core Features</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+            </svg>
+          </div>
+          <h3>Encrypted Media &amp; File Vault</h3>
+          <p>Import photos, videos, audio, PDFs, Office documents, archives, or any file by copying or moving them with batch import. Enjoy an encrypted viewer with pinch-zoom images, streaming Media3 video and audio playback, a PDF reader, and a text viewer. Organize with custom albums (including hide-from-timeline mode), favorites, auto-purging trash, duplicate and large-file Storage Insights, and offline smart search with on-device document OCR.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+          </div>
+          <h3>Private Capture &amp; Creation</h3>
+          <p>Use the built-in Private Camera and multi-page Document Scanner (with Original, High Contrast, and Black &amp; White filters) to capture photos, videos, IDs, and PDFs directly into the vault away from your gallery. Record locally encrypted AAC Voice Memos and save confidential Private Notes or recovery seed phrases completely offline.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>Multi-Layer Security &amp; Stealth Defenses</h3>
+          <p>Protect access with a PIN or Passphrase plus Strong Biometric (Fingerprint/Face) unlock, customizable Auto-Lock Timer, Quick Settings Lock Tile, and Panic Gestures (flip face-down or shake). Includes Screenshot and Recents blocking (<code>FLAG_SECURE</code>), encrypted Break-In Selfies with Break-In Alerts, a Vault Protection Health Score and Audit Log, a Decoy Vault, a Duress Emergency Wipe PIN, and working App Disguises (Calculator, Notes, Weather, Calendar).</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7.5" cy="15.5" r="5.5" />
+              <path d="m21 2-9.6 9.6" />
+              <path d="m15.5 7.5 3 3L22 7l-3-3" />
+            </svg>
+          </div>
+          <h3>All-in-One Privacy Suite</h3>
+          <p>Store encrypted logins, cards, and keys in Secrets &amp; 2FA Authenticator with RFC 6238 TOTP (QR/URI import), offline Password Generator, Password Health Audit, and Android Autofill Service. Browse cleanly inside the Private Browser Sandbox (tracker/ad/fingerprint blocking, HTTPS-only upgrades, optional JavaScript and Force Dark, encrypted bookmarks, encrypted vault downloads, and one-tap Burn Session). Also includes Private Contacts, Secret Calendar with discreet reminders, and Expiry Radar for IDs, passports, licenses, and contracts.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" x2="12.01" y1="20" y2="20" />
+            </svg>
+          </div>
+          <h3>Zero-Leak Sharing, BYO-Cloud Sync &amp; Wi-Fi Transfer</h3>
+          <p>Share <code>.vaultx</code> packages with EXIF/GPS metadata scrubbing, dynamic recipient watermarks on images and PDFs, expiry and max-open limits, and save/screenshot restrictions inside Vault-X. Sync with zero-knowledge BYO-Cloud (local SAF folder, WebDAV/Nextcloud, or S3-compatible storage with an optional separate backup passphrase and automatic Wi-Fi/charging sync), export offline V4 encrypted backup archives, or transfer files locally via Wi-Fi Transfer (LAN Companion) using a QR code and 6-digit pairing PIN.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+            </svg>
+          </div>
+          <h3>Offline Recovery &amp; Emergency Backup Kit</h3>
+          <p>Maintain independent, account-free recovery using an offline 24-character Recovery Key plus a printable 3-part Shamir Secret Sharing (2-of-3) Emergency Backup Kit. Any 2 parts restore vault access offline, while any 1 part alone reveals nothing about your encryption key.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Security Architecture &amp; Craft</h2>
+      <ul>
+        <li><strong>AES-256-GCM (VX03) &amp; Key Derivation:</strong> Chunked authenticated file encryption with header AAD, independent per-file 256-bit keys, <code>PBKDF2WithHmacSHA256</code> (600,000 iterations), <code>HKDF-SHA256</code> key separation, hardware-backed <code>Android Keystore</code> key wrapping, and hybrid RSA-OAEP + AES-256-GCM encryption for Break-In Selfies.</li>
+        <li><strong>Zero-Leak Runtime Hygiene:</strong> Synchronous privacy shield overlay on lock or background transitions, <code>FLAG_SECURE</code> window protection, RAM-only Coil 3 thumbnail pipeline, automatic temporary file sweeping, and <code>android:allowBackup="false"</code>.</li>
+        <li><strong>Modern Android Architecture:</strong> Built with Kotlin, Jetpack Compose, Material 3, AndroidX Navigation 3, Dagger Hilt, Room SQLite (v5), WorkManager, CameraX, and Media3 ExoPlayer.</li>
+        <li><strong>Shamir Secret Sharing (<code>GF(256)</code>):</strong> Cryptographic 2-of-3 Emergency Backup Kit generated and reconstructed 100% offline with checksum verification.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Free &amp; Optional Vault-X Pro</h2>
+      <p>Core encryption and private vault protection are free to use. You can also unlock optional temporary Pro access via a 24-hour Rewarded Pro Pass or upgrade permanently or by subscription through Google Play.</p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <span class="tier-label">Free Tier</span>
+          <ul>
+            <li>Core AES-256-GCM encrypted vault, albums &amp; viewer</li>
+            <li>Up to 20 files per batch import</li>
+            <li>Up to 15 Secrets &amp; 5 TOTP 2FA codes</li>
+            <li>Up to 10 Private Contacts</li>
+            <li>Up to 50 files on local SAF folder sync</li>
+            <li>Default &amp; Calculator app disguises + Emerald theme</li>
+            <li>Optional 24-hour Rewarded Pro Pass</li>
+          </ul>
+        </div>
+        <div class="tier-card pro">
+          <span class="tier-label">Vault-X Pro</span>
+          <ul>
+            <li>Ad-free experience across the app</li>
+            <li>Up to 100 files per batch import</li>
+            <li>Unlimited Secrets, TOTP 2FA codes &amp; Private Contacts</li>
+            <li>Unlimited BYO-Cloud &amp; auto sync (SAF, WebDAV/Nextcloud, S3-compatible)</li>
+            <li>Local Wi-Fi Transfer (LAN Companion)</li>
+            <li>All 4 accent themes &amp; all app disguises (Notes, Weather, Calendar)</li>
+            <li>Weekly, Monthly, Yearly (<code>pro_subscription</code>) or one-time Lifetime Pro (<code>vault_x_lifetime_pro</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Developer &amp; Contact</h2>
+      <p>Developed and maintained by <strong>LongHRK (HRK Studio)</strong>.</p>
+      <div class="chip-row">
+        <a class="chip" href="mailto:longhrk.dev@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Email: longhrk.dev@gmail.com</span>
+        </a>
+        <a class="chip" href="https://play.google.com/store/apps/details?id=com.hrk.vault_x">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3" />
+          </svg>
+          <span>Vault-X on Google Play</span>
+        </a>
+        <a class="chip" href="https://play.google.com/store/apps/dev?id=8558908657643993911">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M9 12h6" />
+            <path d="M12 9v6" />
+          </svg>
+          <span>HRK Studio Developer Page</span>
+        </a>
+        <a class="chip" href="https://www.youtube.com/@longhrk">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+            <path d="m10 15 5-3-5-3z" />
+          </svg>
+          <span>YouTube @longhrk</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Vault-X (HRK Studio) — Developed by LongHRK ·
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms of Service</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentTheme() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit === 'dark' || explicit === 'light') return explicit;
+        return media && media.matches ? 'dark' : 'light';
+      }
+
+      function syncAria() {
+        btn.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
+      }
+
+      syncAria();
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('vaultx_docs_theme', next);
+        } catch (e) {}
+        syncAria();
+      });
+
+      if (media && media.addEventListener) {
+        media.addEventListener('change', function () {
+          if (!root.getAttribute('data-theme')) {
+            syncAria();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
